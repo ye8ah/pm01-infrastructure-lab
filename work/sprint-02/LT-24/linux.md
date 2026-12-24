@@ -57,3 +57,12 @@ other::---
 - Пользователь s2operator: право записи (ACL u:s2operator:rw-).
 - Пользователь s2guest: только чтение (ACL u:s2guest:r--); попытка записи -> Permission denied.
 - Запуск ./check-service.sh: сервер http://127.0.0.1:8080/variants/LT-24/ вернул 200, exit code 0.
+
+## Три состояния ACL
+1. До ACL: `s2guest` → `Permission denied`.
+2. После `setfacl -m u:s2guest:r--`: `s2guest` читает файл (unit=LT-24), запись → `Permission denied`.
+3. После `setfacl -x u:s2guest`: `s2guest` снова `Permission denied`.
+
+## check-service.sh
+- Успешный запуск: `OK ... вернул 200`, `exit code: 0`.
+- Негативный запуск: `ERROR ... вернул 404`, `exit code: 1`.
