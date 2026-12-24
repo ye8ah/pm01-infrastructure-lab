@@ -52,3 +52,8 @@ other::---
 user::rw-
 group::r--
 other::---
+
+## 7. Проверка оператора и сервиса
+- Пользователь s2operator: право записи (ACL u:s2operator:rw-).
+- Пользователь s2guest: только чтение (ACL u:s2guest:r--); попытка записи -> Permission denied.
+- Запуск ./check-service.sh: сервер http://127.0.0.1:8080/variants/LT-24/ вернул 200, exit code 0.
